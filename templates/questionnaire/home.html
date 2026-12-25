@@ -1,0 +1,109 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About You — знайомство</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+<div class="container">
+
+    <header>
+        <div class="logo">about<span>.you</span></div>
+        <div class="tag">PERSONAL SPACE</div>
+    </header>
+
+    <section class="hero">
+        <div class="eyebrow">A LITTLE CLOSER</div>
+        <h1>Давай познайомимось <span>ближче.</span></h1>
+        <p>Цей простір створений, щоб дізнатися про тебе трохи більше. Тут немає правильних чи неправильних відповідей.</p>
+        <div class="progress"><span></span></div>
+        <small>Твоя маленька історія починається тут</small>
+    </section>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <section class="form-section">
+            <div class="section-number">01 / ABOUT YOU</div>
+            <h2>Спочатку познайомимось</h2>
+            <p class="hint">Трохи основної інформації про тебе.</p>
+
+            <label>Ім'я *</label>
+            <input type="text" name="first_name" placeholder="Як тебе звати?" required>
+
+            <label>Прізвище *</label>
+            <input type="text" name="last_name" placeholder="Твоє прізвище" required>
+
+            <label>По батькові</label>
+            <input type="text" name="middle_name" placeholder="За бажанням">
+
+            <label>Дата народження *</label>
+            <input type="date" name="birth_date" required>
+
+            <label>Розкажи трохи про себе</label>
+            <textarea name="about" placeholder="Яка ти людина? Чим живеш?"></textarea>
+        </section>
+
+        <section class="form-section">
+            <div class="section-number">02 / YOUR WORLD</div>
+            <h2>Твій маленький світ</h2>
+            <p class="hint">Речі, які роблять тебе тобою.</p>
+
+            <label>Що тобі подобається?</label>
+            <textarea name="likes" placeholder="Можеш написати про будь-що..."></textarea>
+
+            <label>Що тобі не подобається?</label>
+            <textarea name="dislikes" placeholder="Речі, ситуації, поведінка..."></textarea>
+
+            <label>Твої хобі та захоплення</label>
+            <textarea name="hobbies" placeholder="Чим любиш займатися?"></textarea>
+
+            <label>Яку музику ти слухаєш?</label>
+            <textarea name="favorite_music" placeholder="Улюблені виконавці, жанри, пісні..."></textarea>
+
+            <label>Улюблена їжа</label>
+            <textarea name="favorite_food" placeholder="Що ти любиш їсти?"></textarea>
+
+            <label>Твої мрії та бажання</label>
+            <textarea name="dreams" placeholder="Про що мрієш?"></textarea>
+        </section>
+
+        <section class="form-section">
+            <div class="section-number">03 / CONNECTION</div>
+            <h2>Про спілкування</h2>
+            <p class="hint">Як зробити наше спілкування комфортнішим?</p>
+
+            <label>Як тобі комфортно спілкуватися?</label>
+            <textarea name="communication" placeholder="Що для тебе важливо у спілкуванні?"></textarea>
+
+            <label>Які маєш побажання до мене?</label>
+            <textarea name="wishes" placeholder="Можеш написати все, що хочеш..."></textarea>
+        </section>
+
+        <section class="form-section special">
+            <div class="section-number">04 / JUST BETWEEN US</div>
+            <h2>Трохи особистого</h2>
+            <p class="hint">Тут особливо цікаво почути твою думку.</p>
+
+            <label>Що ти думаєш про мене?</label>
+            <textarea name="opinion_about_me" placeholder="Мені справді цікава твоя думка..."></textarea>
+
+            <label>Що б ти хотів/хотіла спробувати разом зі мною?</label>
+            <textarea name="things_to_try_together" placeholder="Можливо, щось нове, цікаве або незвичайне..."></textarea>
+        </section>
+
+        <div class="submit-area">
+            <p>Дякую, що поділився/поділилася частинкою себе.</p>
+            <button type="submit">Надіслати відповіді <span>→</span></button>
+            <small>Твої відповіді будуть збережені приватно.</small>
+        </div>
+    </form>
+
+    <footer>made with curiosity <span>♥</span> about.you</footer>
+</div>
+</body>
+</html>
